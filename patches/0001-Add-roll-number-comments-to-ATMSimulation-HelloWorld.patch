@@ -1,0 +1,152 @@
+From 260d016f3c67b8d2733de890af078a157c852c0e Mon Sep 17 00:00:00 2001
+From: iotak0 <munt1955asir@gmail.com>
+Date: Thu, 19 Nov 2026 19:31:18 +0200
+Subject: [PATCH] Add roll number comments to ATMSimulation, HelloWorld, Main,
+ and SmartRestaurantOrder classes
+
+---
+ ATMSimulation.java        | 24 ++++++++++++++----------
+ HelloWorld.java           |  6 +++++-
+ Main.java                 |  8 +++++---
+ SmartRestaurantOrder.java |  3 +++
+ 4 files changed, 27 insertions(+), 14 deletions(-)
+
+diff --git a/ATMSimulation.java b/ATMSimulation.java
+index 728c60a..a889f8d 100644
+--- a/ATMSimulation.java
++++ b/ATMSimulation.java
+@@ -1,6 +1,10 @@
++// TODO: 
++//  Roll Number: 202510346
++
+ import java.util.Scanner;
+ 
+ public class ATMSimulation {
++
+     public static void main(String[] args) {
+         // Authentication settings
+         try (Scanner scanner = new Scanner(System.in)) {
+@@ -9,17 +13,17 @@ public class ATMSimulation {
+             int attempts = 0;
+             final int MAX_ATTEMPTS = 3;
+             boolean isAuthenticated = false;
+-            
++
+             // Account data and history array
+             double balance = 1000.0;
+             String[] transactionHistory = new String[50];
+             int transactionCount = 0;
+-            
++
+             // PIN verification loop
+             while (attempts < MAX_ATTEMPTS) {
+                 System.out.print("Enter your PIN: ");
+                 int enteredPin = scanner.nextInt();
+-                
++
+                 if (enteredPin == CORRECT_PIN) {
+                     isAuthenticated = true;
+                     System.out.println("Login successful!\n");
+@@ -29,13 +33,13 @@ public class ATMSimulation {
+                     System.out.println("Incorrect PIN. Attempts left: " + (MAX_ATTEMPTS - attempts));
+                 }
+             }
+-            
++
+             if (!isAuthenticated) {
+                 System.out.println("Maximum attempts reached. Card blocked.");
+                 scanner.close();
+                 return;
+             }
+-            
++
+             // Main ATM menu loop
+             int choice = 0;
+             while (choice != 5) {
+@@ -47,10 +51,10 @@ public class ATMSimulation {
+                 System.out.println("5. Exit");
+                 System.out.print("Choose an option: ");
+                 choice = scanner.nextInt();
+-                
++
+                 switch (choice) {
+                     case 1 -> System.out.println("Current Balance: $" + balance + "\n");
+-                    
++
+                     case 2 -> {
+                         System.out.print("Enter amount to deposit: ");
+                         double depositAmount = scanner.nextDouble();
+@@ -63,7 +67,7 @@ public class ATMSimulation {
+                             System.out.println("Invalid amount.\n");
+                         }
+                     }
+-                    
++
+                     case 3 -> {
+                         System.out.print("Enter amount to withdraw: ");
+                         double withdrawAmount = scanner.nextDouble();
+@@ -78,7 +82,7 @@ public class ATMSimulation {
+                             System.out.println("Invalid amount.\n");
+                         }
+                     }
+-                    
++
+                     case 4 -> {
+                         System.out.println("--- Transaction History ---");
+                         if (transactionCount == 0) {
+@@ -92,7 +96,7 @@ public class ATMSimulation {
+                     }
+ 
+                     case 5 -> System.out.println("Thank you for using the ATM. Goodbye!");
+-                    
++
+                     default -> System.out.println("Invalid option. Please try again.\n");
+                 }
+             }
+diff --git a/HelloWorld.java b/HelloWorld.java
+index 13cb1b9..d9cddc0 100644
+--- a/HelloWorld.java
++++ b/HelloWorld.java
+@@ -1,5 +1,9 @@
++// TODO: 
++//  Roll Number: 202510346
++
+ public class HelloWorld {
+-public static void main (String [] args){
++
++    public static void main (String [] args){
+     System.out.println("Hello World!");
+ }
+ }
+\ No newline at end of file
+diff --git a/Main.java b/Main.java
+index 5629e5f..26b0805 100644
+--- a/Main.java
++++ b/Main.java
+@@ -1,6 +1,8 @@
++// TODO: 
++//  Roll Number: 202510346
+ 
+ public class Main {
+-public static void main (String [] args){
+-    System.out.println("Hello World!");
+-}
++    public static void main(String[] args) {
++        System.out.println("Hello World!");
++    }
+ }
+\ No newline at end of file
+diff --git a/SmartRestaurantOrder.java b/SmartRestaurantOrder.java
+index 023d3d3..95342df 100644
+--- a/SmartRestaurantOrder.java
++++ b/SmartRestaurantOrder.java
+@@ -1,3 +1,6 @@
++// TODO: 
++//  Roll Number: 202510346
++
+ import java.util.InputMismatchException;
+ import java.util.Scanner;
+ 
+-- 
+2.46.0
+
